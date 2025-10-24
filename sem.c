@@ -139,7 +139,7 @@ sem__up (int argc, char* argv[]) {
     exit(EXIT_FAILURE);
   }
   
-  sem_t *sem = sem_open(argv[0], oflags, mode);
+  sem_t *sem = sem_open(argv[0], oflags, mode, init);
   if (sem == SEM_FAILED) {
     err(EXIT_FAILURE, "sem_open");
   }
@@ -211,7 +211,7 @@ sem__down (int argc, char* argv[]) {
     exit(EXIT_FAILURE);
   }
 
-  sem_t *sem = sem_open(argv[0], oflags, mode);
+  sem_t *sem = sem_open(argv[0], oflags, mode, init);
   if (sem == SEM_FAILED) {
     err(EXIT_FAILURE, "sem_open");
   }
